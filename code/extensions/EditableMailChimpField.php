@@ -11,8 +11,8 @@
 namespace Swordfox\UserForms;
 
 use SilverStripe\UserForms\Model\EditableFormField;
-use SilverStripe\View\ArrayData;
-use SilverStripe\ORM\ArrayList;
+use SilverStripe\Model\ArrayData;
+use SilverStripe\Model\List\ArrayList;
 use SilverStripe\Forms\HiddenField;
 use SilverStripe\Forms\DropdownField;
 use SilverStripe\Forms\Tab;

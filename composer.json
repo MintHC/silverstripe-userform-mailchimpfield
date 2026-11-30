@@ -16,11 +16,11 @@
 		}
 	],
 	"require": {
-		"silverstripe/cms": "^5",
-		"silverstripe/framework": "^5",
-		"silverstripe/userforms": "^6",
+		"silverstripe/cms": "^6",
+		"silverstripe/framework": "^6",
+		"silverstripe/userforms": "^7",
 		"drewm/mailchimp-api": "^2.5",
-		"symbiote/silverstripe-gridfieldextensions": "^4",
+		"symbiote/silverstripe-gridfieldextensions": "^5",
 		"composer/installers": "*"
 	},
 	"extra": {
