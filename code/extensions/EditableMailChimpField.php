@@ -23,7 +23,6 @@ use Symbiote\GridFieldExtensions\GridFieldEditableColumns;
 use Symbiote\GridFieldExtensions\GridFieldAddNewInlineButton;
 use Symbiote\GridFieldExtensions\GridFieldOrderableRows;
 use Symbiote\GridFieldExtensions\GridFieldTitleHeader;
-use DrewM\MailChimp\MailChimp;
 
 use SilverStripe\Forms\GridField\GridField;
 use SilverStripe\Forms\GridField\GridFieldButtonRow;
@@ -206,7 +205,7 @@ class EditableMailChimpField extends EditableFormField
             $this->extend('beforeValueFromData', $data);
             $api_key = $this->config()->get('api_key');
 
-            $MailChimp = new MailChimp($api_key);
+            $MailChimp = MailChimpClient::create($api_key);
 
             $list_id = $this->owner->getField('ListID');
 
@@ -248,8 +247,8 @@ class EditableMailChimpField extends EditableFormField
                 $data
             );
             
-            if ($this->owner->getField('UpdateContact') and array_key_exists('status', $result) and $result['status'] == 400) {
-                $subscriber_hash = MailChimp::subscriberHash($emailaddress);
+            if ($this->owner->getField('UpdateContact') and is_array($result) and array_key_exists('status', $result) and $result['status'] == 400) {
+                $subscriber_hash = MailChimpClient::subscriberHash($emailaddress);
                 
                 $data = [
                     'merge_fields' => $mergefields,
@@ -292,11 +291,11 @@ class EditableMailChimpField extends EditableFormField
     {
         $api_key = $this->config()->get('api_key');
 
-        $MailChimp = new MailChimp($api_key);
+        $MailChimp = MailChimpClient::create($api_key);
 
         $result = $MailChimp->get('lists');
         $cLists = array();
-        if ($MailChimp->success()) {
+        if ($MailChimp->success() && !empty($result['lists'])) {
             foreach ($result['lists'] as $list) {
                 $cLists[] = new ArrayData(array("ListID" => $list['id'], "Name" => $list['name']));
             }

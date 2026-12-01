@@ -19,7 +19,7 @@
 		"silverstripe/cms": "^6",
 		"silverstripe/framework": "^6",
 		"silverstripe/userforms": "^7",
-		"drewm/mailchimp-api": "^2.5",
+		"symfony/http-client": "^6.4 || ^7",
 		"symbiote/silverstripe-gridfieldextensions": "^5",
 		"composer/installers": "*"
 	},
